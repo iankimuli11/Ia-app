@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}<section class="hero"><div><p class="eyebrow">START HERE</p><h1>Setup guide</h1><p class="sub">Follow these steps once to connect your store securely.</p></div></section>
+<div class="card guide"><h2>1. What you need</h2><ul><li>A Shopify store you own or are authorised to manage.</li><li>A Shopify developer account.</li><li>A public HTTPS address for hosting this app (for example, a hosting service that supports Python).</li><li>A computer is easiest for the first setup. The dashboard itself works on phones.</li></ul>
+<h2>2. Create a Shopify app</h2><ol><li>Open the <a href="https://dev.shopify.com/dashboard" target="_blank" rel="noreferrer">Shopify Dev Dashboard</a> and sign in.</li><li>Create an app for your own store. Name it <b>KIMZ AI CEO</b>.</li><li>Set its app URL to your hosted app's HTTPS address.</li><li>Add this allowed redirect URL exactly: <code>https://YOUR-APP-DOMAIN/oauth/callback</code> (replace YOUR-APP-DOMAIN with your real domain).</li><li>Set the access scopes to <code>read_products</code> and <code>read_orders</code>. These are read-only scopes.</li><li>Copy the app's client ID and client secret into your host's environment variables as <code>SHOPIFY_API_KEY</code> and <code>SHOPIFY_API_SECRET</code>. Do not send these credentials to anyone.</li></ol>
+<h2>3. Configure the app</h2><p>Set these environment variables in your hosting provider:</p><pre>SHOPIFY_API_KEY=your_client_id
+SHOPIFY_API_SECRET=your_client_secret
+APP_URL=https://your-public-app-domain
+FLASK_SECRET_KEY=a-long-random-secret
+SHOPIFY_API_VERSION=2026-10
+SHOPIFY_SCOPES=read_products,read_orders</pre>
+<h2>4. Deploy and connect</h2><p>Install dependencies with <code>pip install -r requirements.txt</code>, then start with <code>gunicorn app:app</code>. Once deployed, open your app, enter <code>your-store.myshopify.com</code> and approve the requested permissions on Shopify.</p>
+<h2>5. Understand the first version</h2><p>This starter version reads the latest 50 products and orders, shows paid order value in your store currency, highlights some fulfilment and inventory checks, and gives beginner guidance. It does not yet connect to CJ Dropshipping or use a paid AI model. It does not perform write actions.</p>
+<div class="notice warning"><b>Important:</b> Keep the app private. Use HTTPS, set a strong secret key, keep your database persistent and private, and never commit your <code>.env</code> file to GitHub. Before using real customer data at scale, add proper database encryption, access controls, backups and production security review.</div>
+<p><a class="buttonlink" href="/">Return to dashboard</a></p></div>{% endblock %}
